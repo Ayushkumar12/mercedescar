@@ -1,10 +1,11 @@
+// src/app/robots.txt/route.js
 export async function GET() {
   const robotsTxt = `User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /admin/
 
-# AI Search & LLM Crawlers (Explicitly Allowed for Top AI Ranking)
+# AI Search & LLM Crawlers
 User-agent: GPTBot
 Allow: /
 
