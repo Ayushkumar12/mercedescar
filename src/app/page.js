@@ -13,8 +13,10 @@ import Welcome from '@/components/home/Welcome';
 import Preloader from '@/components/layout/PreLoader';
 
 export const metadata = {
-  title: 'Mercedes-Benz Specialist Workshop',
-  description: 'Looking for a Mercedes garage in Dubai? Specialist repair, servicing, diagnostics and maintenance in Al Quoz. Contact our expert team today.', // 148 chars
+  title: 'Mercedes Garage Dubai | Specialist Workshop', 
+  
+  description: 'Looking for a Mercedes garage in Dubai? We are a specialist Mercedes workshop in Al Quoz offering repair, maintenance, and service. Book today.',
+  
   alternates: {
     canonical: 'https://www.mercedesgaragedubai.com',
   },
@@ -58,7 +60,23 @@ export default function Home() {
       />
       <Preloader />
       <Header />
+      
       <Hero />
+      
+      {/* ✅ SEO FIX: First 100 Words with Keywords */}
+      {/* Ye paragraph Google ko batayega ki page kis baare mein hai */}
+      <section className="py-4 bg-light text-center border-bottom">
+        <div className="container">
+          <div className="row justify-content-center">
+            <div className="col-lg-10">
+              <p className="text-muted mx-auto mb-0" style={{ fontSize: '1.05rem', lineHeight: '1.7' }}>
+                Looking for a reliable <strong>Mercedes garage in Dubai</strong>? Welcome to our premier <strong>Mercedes workshop</strong> in Al Quoz. We specialize in expert <strong>Mercedes repair</strong>, routine <strong>Mercedes service</strong>, and comprehensive <strong>Mercedes maintenance</strong>. Whether you need a certified <strong>Mercedes specialist</strong> or a professional <strong>Mercedes mechanic</strong>, our team of expert technicians is here to help. As a leading <strong>Mercedes technician</strong> team in Dubai, we use dealer-level diagnostics for all models including AMG, G-Class, S-Class, and C-Class.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <FeatureBar />
       <AboutCard />
       <RecentPosts />
