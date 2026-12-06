@@ -2,9 +2,18 @@
 
 import { dbService } from '@/services/dbService';
 
-const SITE_URL = 'https://www.mercedesgaragedubai.com';
+const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://www.mercedesgaragedubai.com'
+).replace(/\/+$/, '');
 
 const ID_REGEX = /^[a-zA-Z0-9_-]+$/;
+
+const slugify = (str = '') =>
+  String(str)
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
 
 // Static website pages
 const staticRoutes = [
@@ -92,9 +101,12 @@ export default async function sitemap() {
   }
 
   // Fetch dynamic data
-  const [blogs, services] = await Promise.all([
+  const [blogs, services, cases, carClasses, bodyKits] = await Promise.all([
     safeGetAll('blogs'),
     safeGetAll('services'),
+    safeGetAll('cases'),
+    safeGetAll('car_classes'),
+    safeGetAll('body_kits_upgrades'),
   ]);
 
   // Dynamic blog pages
@@ -132,6 +144,52 @@ export default async function sitemap() {
       ),
       changeFrequency: 'monthly',
       priority: 0.7,
+    });
+  }
+
+  for (const item of cases) {
+    if (item?.status && item.status !== 'published') continue;
+
+    const id = getValidId(item);
+    if (!id) continue;
+
+    const route = `/case/${id}`;
+
+    routes.set(route, {
+      url: `${SITE_URL}${route}`,
+      lastModified: normalizeDate(item.updatedAt || item.createdAt),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    });
+  }
+
+  for (const cls of carClasses) {
+    const slug = slugify(cls.slug || cls.className || cls.id);
+    if (!slug) continue;
+
+    const route = `/car-class/${slug}`;
+    const existing = routes.get(route);
+
+    routes.set(route, {
+      url: `${SITE_URL}${route}`,
+      lastModified: normalizeDate(cls.updatedAt || cls.createdAt),
+      changeFrequency: existing?.changeFrequency || 'monthly',
+      priority: existing?.priority || 0.8,
+    });
+  }
+
+  for (const kit of bodyKits) {
+    const slug = slugify(kit.slug || kit.title || kit.id);
+    if (!slug) continue;
+
+    const route = `/body-kits/${slug}`;
+    const existing = routes.get(route);
+
+    routes.set(route, {
+      url: `${SITE_URL}${route}`,
+      lastModified: normalizeDate(kit.updatedAt || kit.createdAt),
+      changeFrequency: existing?.changeFrequency || 'monthly',
+      priority: existing?.priority || 0.8,
     });
   }
 

@@ -54,20 +54,6 @@ export default function WorkProcess() {
       image: `${SITE_URL}${step.image}`,
       url: `${SITE_URL}/work-process#step-${idx + 1}`,
     })),
-    provider: {
-      '@type': 'AutoRepair',
-      '@id': `${SITE_URL}/#business`,
-      name: SITE_NAME,
-      url: SITE_URL,
-      telephone: '+971567888808',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: 'Warehouse #S2, Al Quoz 20C Street Industrial Area 2',
-        addressLocality: 'Dubai',
-        addressRegion: 'Dubai',
-        addressCountry: 'AE',
-      },
-    },
   };
 
   const breadcrumbJsonLd = {
@@ -89,7 +75,7 @@ export default function WorkProcess() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([howToJsonLd, breadcrumbJsonLd]),
+          __html: JSON.stringify([howToJsonLd, breadcrumbJsonLd]).replace(/</g, '\\u003c'),
         }}
       />
       <Header />

@@ -65,7 +65,7 @@ export default function Testimonials() {
     name: SITE_NAME,
     url: SITE_URL,
     telephone: '+971567888808',
-    image: `${SITE_URL}/images/logo.png`,
+    image: `${SITE_URL}/images/logo.avif`,
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Warehouse #S2, Al Quoz 20C Street Industrial Area 2',
@@ -76,7 +76,7 @@ export default function Testimonials() {
     aggregateRating: {
       '@type': 'AggregateRating',
       ratingValue: '5',
-      reviewCount: testimonials.length,
+      reviewCount: String(testimonials.length),
       bestRating: '5',
       worstRating: '1',
     },
@@ -91,6 +91,7 @@ export default function Testimonials() {
       },
       reviewBody: t.text,
       itemReviewed: {
+        '@id': `${SITE_URL}/#business`,
         '@type': 'AutoRepair',
         name: SITE_NAME,
       },
@@ -116,7 +117,7 @@ export default function Testimonials() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([reviewJsonLd, breadcrumbJsonLd]),
+          __html: JSON.stringify([reviewJsonLd, breadcrumbJsonLd]).replace(/</g, '\\u003c'),
         }}
       />
       <Header />

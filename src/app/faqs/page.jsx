@@ -143,7 +143,7 @@ export default function Faqs() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([faqJsonLd, breadcrumbJsonLd]),
+          __html: JSON.stringify([faqJsonLd, breadcrumbJsonLd]).replace(/</g, '\\u003c'),
         }}
       />
       <Header />

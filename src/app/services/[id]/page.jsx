@@ -77,6 +77,13 @@ export default async function Page({ params }) {
     notFound();
   }
 
+  const rawServiceImage = service.imageUrls?.[0] || service.imageUrl;
+  const serviceImage = rawServiceImage
+    ? rawServiceImage.startsWith('http')
+      ? rawServiceImage
+      : `${SITE_URL}${rawServiceImage.startsWith('/') ? '' : '/'}${rawServiceImage}`
+    : undefined;
+
   const serviceJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -100,7 +107,7 @@ export default async function Page({ params }) {
       { '@type': 'City', name: 'Dubai' },
       { '@type': 'Place', name: 'Al Quoz' },
     ],
-    image: service.imageUrls?.[0] || service.imageUrl,
+    image: serviceImage,
     offers: service.price
       ? {
           '@type': 'Offer',
@@ -135,7 +142,7 @@ export default async function Page({ params }) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([serviceJsonLd, breadcrumbJsonLd]),
+          __html: JSON.stringify([serviceJsonLd, breadcrumbJsonLd]).replace(/</g, '\\u003c'),
         }}
       />
       <ServiceDetailClient initialService={service} />

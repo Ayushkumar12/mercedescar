@@ -174,7 +174,7 @@ export default async function Page({ params }) {
     url: `${SITE_URL}/`,
     telephone: '+971567888808',
     email: 'info@mercedesgaragedubai.com',
-    image: `${SITE_URL}/images/logo.png`,
+    image: `${SITE_URL}/images/logo.avif`,
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Warehouse #S2, Al Quoz 20C Street Industrial Area 2',
@@ -311,7 +311,7 @@ export default async function Page({ params }) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <CarClassClient
         initialData={single}

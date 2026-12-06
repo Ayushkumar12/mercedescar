@@ -139,18 +139,13 @@ export default async function ServicesPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([itemListJsonLd, serviceJsonLd, breadcrumbJsonLd, faqJsonLd]),
+          __html: JSON.stringify([itemListJsonLd, serviceJsonLd, breadcrumbJsonLd, faqJsonLd]).replace(/</g, '\\u003c'),
         }}
       />
 
       <Header />
       <main>
         <HeroSection />
-        
-        {/* ✅ H1 Added for SEO Structure */}
-        <div className="container mt-4">
-           <h1 className="visually-hidden">Mercedes-Benz Repair & Maintenance Services in Dubai</h1>
-        </div>
 
         <div id="routine-maintenance" aria-hidden="true" />
         <div id="brake-repair" aria-hidden="true" />
