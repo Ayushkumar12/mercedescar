@@ -52,12 +52,13 @@ const faqs = [
 export default function AboutPage() {
   const organizationJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
-    '@id': `${SITE_URL}/#organization`,
+    '@type': 'AutoRepair',
+    '@id': `${SITE_URL}/#business`,
     name: SITE_NAME,
-    alternateName: 'Mercedes Garage Dubai',
+    alternateName: 'German Auto Expert',
     url: SITE_URL,
-    logo: `${SITE_URL}/images/logo.png`,
+    logo: `${SITE_URL}/images/logo.avif`,
+    image: `${SITE_URL}/images/logo.avif`,
     telephone: '+971567888808',
     email: 'info@mercedesgaragedubai.com',
     address: {
@@ -106,7 +107,9 @@ export default function AboutPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify([organizationJsonLd, aboutPageJsonLd, breadcrumbJsonLd, faqJsonLd]) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([organizationJsonLd, aboutPageJsonLd, breadcrumbJsonLd, faqJsonLd]).replace(/</g, '\\u003c'),
+        }}
       />
       <Suspense fallback={null}>
         <AboutClient faqs={faqs} />

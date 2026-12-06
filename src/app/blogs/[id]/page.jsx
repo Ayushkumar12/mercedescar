@@ -75,8 +75,11 @@ export default async function BlogDetailPage({ params }) {
     notFound();
   }
 
-  const image =
+  const rawImage =
     blog.imageUrl || blog.image || `${SITE_URL}/images/servicesman.avif`;
+  const image = rawImage.startsWith('http')
+    ? rawImage
+    : `${SITE_URL}${rawImage.startsWith('/') ? '' : '/'}${rawImage}`;
 
   const articleJsonLd = {
     '@context': 'https://schema.org',
@@ -93,10 +96,11 @@ export default async function BlogDetailPage({ params }) {
     },
     publisher: {
       '@type': 'Organization',
+      '@id': `${SITE_URL}/#business`,
       name: SITE_NAME,
       logo: {
         '@type': 'ImageObject',
-        url: `${SITE_URL}/images/logo.png`,
+        url: `${SITE_URL}/images/logo.avif`,
       },
     },
     mainEntityOfPage: {
@@ -125,7 +129,7 @@ export default async function BlogDetailPage({ params }) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([articleJsonLd, breadcrumbJsonLd]),
+          __html: JSON.stringify([articleJsonLd, breadcrumbJsonLd]).replace(/</g, '\\u003c'),
         }}
       />
       <BlogDetailClient blog={blog} blogId={resolvedParams.id} />

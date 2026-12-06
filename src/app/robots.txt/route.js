@@ -26,6 +26,7 @@ User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://www.mercedesgaragedubai.com/sitemap.xml
+# LLMs: https://www.mercedesgaragedubai.com/llms.txt
 `;
 
   return new Response(robotsTxt, {

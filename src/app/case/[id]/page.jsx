@@ -92,6 +92,9 @@ export default async function CaseDetailPage({ params }) {
 
   const mainImage =
     caseData.imageUrl || caseData.image || '/images/servicesman.avif';
+  const absoluteImage = mainImage.startsWith('http')
+    ? mainImage
+    : `${SITE_URL}${mainImage.startsWith('/') ? '' : '/'}${mainImage}`;
 
   // ✅ CreativeWork schema (case study as a project)
   const caseJsonLd = {
@@ -99,10 +102,11 @@ export default async function CaseDetailPage({ params }) {
     '@type': 'CreativeWork',
     name: caseData.title,
     description: caseData.description,
-    image: mainImage,
+    image: absoluteImage,
     dateCreated: caseData.startDate,
     creator: {
       '@type': 'Organization',
+      '@id': `${SITE_URL}/#business`,
       name: SITE_NAME,
       url: SITE_URL,
     },
@@ -111,8 +115,6 @@ export default async function CaseDetailPage({ params }) {
       serviceType: `Mercedes-Benz ${caseData.category || 'Repair'}`,
       provider: {
         '@id': `${SITE_URL}/#business`,
-        '@type': 'AutoRepair',
-        name: SITE_NAME,
       },
     },
     mainEntityOfPage: {
@@ -146,7 +148,7 @@ export default async function CaseDetailPage({ params }) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([caseJsonLd, breadcrumbJsonLd]),
+          __html: JSON.stringify([caseJsonLd, breadcrumbJsonLd]).replace(/</g, '\\u003c'),
         }}
       />
       <Header />

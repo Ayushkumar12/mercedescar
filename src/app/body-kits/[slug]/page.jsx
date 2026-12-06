@@ -1,4 +1,4 @@
-﻿// src/app/body-kits/[slug]/page.jsx
+// src/app/body-kits/[slug]/page.jsx
 import { dbService } from '@/services/dbService';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
@@ -314,6 +314,7 @@ export default async function BodyKitsDetailPage({ params }) {
         '@type': 'AutoRepair',
         '@id': `${SITE_URL}/#business`,
         name: SITE_NAME,
+        image: `${SITE_URL}/images/logo.avif`,
         url: SITE_URL,
         telephone: '+971567888808',
         email: 'info@mercedesgaragedubai.com',
@@ -367,8 +368,8 @@ export default async function BodyKitsDetailPage({ params }) {
           {
             '@type': 'ListItem',
             position: 2,
-            name: 'Body Kits',
-            item: `${SITE_URL}/body-kits`,
+            name: 'Services',
+            item: `${SITE_URL}/services`,
           },
           {
             '@type': 'ListItem',
@@ -397,7 +398,7 @@ export default async function BodyKitsDetailPage({ params }) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       <Header />

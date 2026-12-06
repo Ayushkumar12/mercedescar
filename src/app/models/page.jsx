@@ -21,7 +21,7 @@ const SkeletonCard = () => (
         style={{ height: '210px' }}
       ></div>
       <div className="card-body p-2">
-        <h4 className="placeholder col-6 mb-3 rounded"></h4>
+        <div className="placeholder col-6 mb-3 rounded" style={{ height: '1.25rem' }}></div>
         <p className="placeholder col-12 mb-2 rounded"></p>
         <p className="placeholder col-10 mb-3 rounded"></p>
         <div className="pt-3 border-top border-white">

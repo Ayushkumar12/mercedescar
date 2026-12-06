@@ -70,10 +70,17 @@ export default function RootLayout({ children }) {
     '@id': `${SITE_URL}/#business`,
     name: 'Mercedes Garage Dubai',
     alternateName: 'German Auto Expert',
-    image: `${SITE_URL}/images/logo.png`,
+    image: `${SITE_URL}/images/logo.avif`,
     url: SITE_URL,
     telephone: '+971567888808',
     email: 'info@mercedesgaragedubai.com',
+    hasMap: 'https://maps.google.com/?cid=17256837091682858345',
+    subjectOf: {
+      '@type': 'CreativeWork',
+      name: 'Mercedes Garage Dubai & Service ',
+      url: `${SITE_URL}/llms.txt`,
+      encodingFormat: 'text/markdown',
+    },
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Warehouse #S2, Al Quoz 20C Street Industrial Area 2',
@@ -92,10 +99,19 @@ export default function RootLayout({ children }) {
       opens: '09:00',
       closes: '20:00',
     },
-    priceRange: '$$',
+    priceRange: 'AED 500 - AED 15000',
+    currenciesAccepted: 'AED',
+    paymentAccepted: 'Cash, Credit Card, Debit Card, Apple Pay, Bank Transfer',
     areaServed: [
       { '@type': 'City', name: 'Dubai' },
       { '@type': 'Place', name: 'Al Quoz' },
+      { '@type': 'Place', name: 'Downtown Dubai' },
+      { '@type': 'Place', name: 'Dubai Marina' },
+      { '@type': 'Place', name: 'Business Bay' },
+      { '@type': 'Place', name: 'Jumeirah' },
+      { '@type': 'Place', name: 'Palm Jumeirah' },
+      { '@type': 'Place', name: 'DIFC' },
+      { '@type': 'Place', name: 'Dubai Hills Estate' },
     ],
     sameAs: [
       'https://www.facebook.com/mercedesgaragedubai',
@@ -106,6 +122,12 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <head>
+        <link
+          rel="alternate"
+          type="text/markdown"
+          title="Mercedes Garage Dubai LLMs.txt"
+          href={`${SITE_URL}/llms.txt`}
+        />
         <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
         <Script id="google-analytics" strategy="afterInteractive">
           {`
@@ -117,7 +139,7 @@ export default function RootLayout({ children }) {
         </Script>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
         />
       </head>
       <body suppressHydrationWarning={true}>

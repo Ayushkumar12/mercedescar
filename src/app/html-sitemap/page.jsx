@@ -15,7 +15,8 @@ const sitemapLinks = [
   { name: 'Services', url: '/services' },
   { name: 'About Us', url: '/about-us' },
   { name: 'Models', url: '/models' },
-  { name: 'Body Kits', url: '/body-kits' },
+  { name: 'Case Studies', url: '/case' },
+  { name: 'Work Process', url: '/work-process' },
   { name: 'Gallery', url: '/gallery' },
   { name: 'Blogs', url: '/blogs' },
   { name: 'Contact Us', url: '/contact-us' },
@@ -27,6 +28,8 @@ const sitemapLinks = [
   { name: 'Custom Upgrades', url: '/body-kits/custom-upgrades' },
   { name: 'Privacy Policy', url: '/privacy-policy' },
   { name: 'Terms of Service', url: '/terms-of-service' },
+  { name: 'Cookie Policy', url: '/cookie-policy' },
+  { name: 'LLMs.txt (AI Guide)', url: '/llms.txt' },
 ];
 
 export default function HtmlSitemap() {
@@ -41,7 +44,7 @@ export default function HtmlSitemap() {
             <div className="card-body">
               <h2 className="h5 card-title mb-3">Main Pages</h2>
               <ul className="list-unstyled">
-                {sitemapLinks.slice(0, 6).map((link) => (
+                {sitemapLinks.slice(0, 8).map((link) => (
                   <li key={link.name} className="mb-2">
                     <Link href={link.url} className="text-decoration-none text-dark hover-primary">
                       {link.name}
@@ -58,7 +61,7 @@ export default function HtmlSitemap() {
             <div className="card-body">
               <h2 className="h5 card-title mb-3">Special Services</h2>
               <ul className="list-unstyled">
-                {sitemapLinks.slice(6, 14).map((link) => (
+                {sitemapLinks.slice(8, 15).map((link) => (
                   <li key={link.name} className="mb-2">
                     <Link href={link.url} className="text-decoration-none text-dark hover-primary">
                       {link.name}
@@ -75,11 +78,17 @@ export default function HtmlSitemap() {
             <div className="card-body">
               <h2 className="h5 card-title mb-3">Legal & Info</h2>
               <ul className="list-unstyled">
-                {sitemapLinks.slice(14).map((link) => (
+                {sitemapLinks.slice(15).map((link) => (
                   <li key={link.name} className="mb-2">
-                    <Link href={link.url} className="text-decoration-none text-dark hover-primary">
-                      {link.name}
-                    </Link>
+                    {link.url.endsWith('.txt') ? (
+                      <a href={link.url} className="text-decoration-none text-dark hover-primary">
+                        {link.name}
+                      </a>
+                    ) : (
+                      <Link href={link.url} className="text-decoration-none text-dark hover-primary">
+                        {link.name}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>

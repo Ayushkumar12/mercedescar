@@ -27,9 +27,9 @@ export default async function Gallery() {
           <h1 id="gallery-heading" className="fw-bold display-5 text-dark mt-1">
             Mercedes-Benz Workshop Gallery
           </h1>
-          <h2 className="text-danger fs-4 mt-2 fw-normal">
+          <p className="text-danger fs-4 mt-2 fw-normal mb-0">
             in Al Quoz, Dubai
-          </h2>
+          </p>
 
           <p className="text-secondary small mt-3">
             Explore our Mercedes-Benz workshop, AMG projects, engine repairs,
