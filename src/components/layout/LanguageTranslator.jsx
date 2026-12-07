@@ -232,7 +232,7 @@ export default function GoogleTranslateButton() {
             <button className="gt-close-btn" onClick={() => setOpen(false)} aria-label="Close">
               <ArrowLeft size={20} />
             </button>
-            <h6 className="m-0 fw-bold">Select Language</h6>
+            <p className="m-0 fw-bold">Select Language</p>
             {!isScriptLoaded && <small className="text-muted ms-auto">Loading...</small>}
           </div>
 

@@ -92,7 +92,7 @@ export default function Welcome() {
                   alt="Certified Mercedes-Benz mechanic servicing a car at our Al Quoz Dubai workshop"
                   width={600}
                   height={700}
-                  sizes="(max-width: 991px) 100vw, 40vw"
+                  sizes="(max-width: 991px) 92vw, 480px"
                   className="welcome-img"
                   loading="lazy"
                   quality={70}

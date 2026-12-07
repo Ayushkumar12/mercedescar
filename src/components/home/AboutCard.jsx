@@ -30,7 +30,7 @@ function addRipple(e) {
   ripple.addEventListener('animationend', () => ripple.remove());
 }
 
-const IMAGE_SIZES = '(max-width: 768px) 100vw, 460px';
+const IMAGE_SIZES = '(max-width: 768px) 92vw, 460px';
 
 export default function AboutCard() {
   const sectionRef = useRef(null);
@@ -296,7 +296,8 @@ export default function AboutCard() {
                       <Image
                         src={darkCardImage.image}
                         alt={`${darkCardImage.badge} — Mercedes-Benz service at our Al Quoz Dubai workshop`}
-                        fill
+                        width={460}
+                        height={460}
                         sizes={IMAGE_SIZES}
                         className="about-img"
                         style={{ objectFit: 'cover' }}
@@ -314,7 +315,8 @@ export default function AboutCard() {
                     <Image
                       src={mainCardImage.image}
                       alt={`${mainCardImage.badge} — ${mainCardImage.caption}`}
-                      fill
+                      width={460}
+                      height={460}
                       sizes={IMAGE_SIZES}
                       className="about-img"
                       style={{ objectFit: 'cover' }}

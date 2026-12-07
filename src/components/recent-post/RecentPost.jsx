@@ -239,9 +239,9 @@ export default function RecentPosts() {
                   className="text-danger"
                   aria-hidden="true"
                 />
-                <h5 className="fw-bold text-dark mb-0 fs-6">
+                <h3 className="fw-bold text-dark mb-0 fs-6">
                   Search Mercedes Services
-                </h5>
+                </h3>
               </div>
               <p className="text-muted small mt-2 mb-3">
                 Find specific workshop updates, Mercedes services or repairs
