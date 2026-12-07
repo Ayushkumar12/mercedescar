@@ -83,6 +83,8 @@ export default function Footer() {
     { label: 'Privacy Policy', href: '/privacy-policy' },
     { label: 'Terms of Service', href: '/terms-of-service' },
     { label: 'Cookie Policy', href: '/cookie-policy' },
+    { label: 'HTML Sitemap', href: '/html-sitemap' },
+    { label: 'LLMs.txt', href: '/llms.txt' },
   ];
 
   return (
@@ -236,9 +238,15 @@ export default function Footer() {
           <ul className="list-unstyled d-flex gap-3 mb-0 small">
             {bottomLinks.map((link) => (
               <li key={link.label}>
-                <Link href={link.href} className="text-light opacity-50 text-decoration-none">
-                  {link.label}
-                </Link>
+                {link.href.endsWith('.txt') ? (
+                  <a href={link.href} className="text-light opacity-50 text-decoration-none">
+                    {link.label}
+                  </a>
+                ) : (
+                  <Link href={link.href} className="text-light opacity-50 text-decoration-none">
+                    {link.label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
