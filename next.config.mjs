@@ -19,10 +19,6 @@ const nextConfig = {
         source: '/.well-known/llms.txt',
         destination: '/llms.txt',
       },
-      {
-        source: '/llms-full.txt',
-        destination: '/llms.txt',
-      },
     ];
   },
 
