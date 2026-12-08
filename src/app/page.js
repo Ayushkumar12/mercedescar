@@ -65,7 +65,7 @@ export default function Home() {
       <Header />
 
       <Hero />
-
+ <FeatureBar />
       {/* PREMIUM SEO PARAGRAPH */}
       <section className="mercedes-seo-paragraph">
         <div className="container">
@@ -101,7 +101,7 @@ export default function Home() {
         </div>
       </section>
 
-      <FeatureBar />
+     
       <AboutCard />
       <RecentPosts />
       <Welcome />
