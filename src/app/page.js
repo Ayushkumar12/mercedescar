@@ -63,19 +63,44 @@ export default function Home() {
       
       <Hero />
       
-      {/* ✅ SEO FIX: First 100 Words with Keywords */}
-      {/* Ye paragraph Google ko batayega ki page kis baare mein hai */}
-      <section className="py-4 bg-light text-center border-bottom">
-        <div className="container">
-          <div className="row justify-content-center">
-            <div className="col-lg-10">
-              <p className="text-muted mx-auto mb-0" style={{ fontSize: '1.05rem', lineHeight: '1.7' }}>
-                Looking for a reliable <strong>Mercedes garage in Dubai</strong>? Welcome to our premier <strong>Mercedes workshop</strong> in Al Quoz. We specialize in expert <strong>Mercedes repair</strong>, routine <strong>Mercedes service</strong>, and comprehensive <strong>Mercedes maintenance</strong>. Whether you need a certified <strong>Mercedes specialist</strong> or a professional <strong>Mercedes mechanic</strong>, our team of expert technicians is here to help. As a leading <strong>Mercedes technician</strong> team in Dubai, we use dealer-level diagnostics for all models including AMG, G-Class, S-Class, and C-Class.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+  
+{/* PREMIUM SEO PARAGRAPH */}
+
+<section className="mercedes-seo-paragraph">
+  <div className="container">
+    <div className="seo-paragraph-card">
+
+      <div className="seo-paragraph-label">
+        <span className="seo-label-line"></span>
+        GERMAN AUTO EXPERT
+        <span className="seo-label-dot"></span>
+        DUBAI
+      </div>
+
+      <h2>Precision Care for Every Mercedes.</h2>
+
+      <p>
+        Looking for a reliable <strong>Mercedes garage in Dubai</strong>?
+        Welcome to our premier <strong>Mercedes workshop</strong> in Al Quoz.
+        We specialize in expert <strong>Mercedes repair</strong>, routine
+        <strong> Mercedes service</strong>, and comprehensive
+        <strong> Mercedes maintenance</strong>. Whether you need a certified
+        <strong> Mercedes specialist</strong> or a professional
+        <strong> Mercedes mechanic</strong>, our team of expert technicians
+        is here to help. As a leading <strong>Mercedes technician</strong>
+        team in Dubai, we use dealer-level diagnostics for all models
+        including AMG, G-Class, S-Class, and C-Class.
+      </p>
+
+      <div className="seo-paragraph-footer">
+        <span>PROFESSIONAL MERCEDES CARE</span>
+        <span className="seo-footer-line"></span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 
       <FeatureBar />
       <AboutCard />
