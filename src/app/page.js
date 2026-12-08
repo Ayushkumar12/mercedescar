@@ -13,10 +13,11 @@ import Welcome from '@/components/home/Welcome';
 import Preloader from '@/components/layout/PreLoader';
 
 export const metadata = {
-  title: 'Mercedes Garage Dubai | Specialist Workshop', 
-  
-  description: 'Looking for a Mercedes garage in Dubai? We are a specialist Mercedes workshop in Al Quoz offering repair, maintenance, and service. Book today.',
-  
+  title: 'Mercedes Garage Dubai | Specialist Workshop',
+
+  description:
+    'Looking for a Mercedes garage in Dubai? We are a specialist Mercedes workshop in Al Quoz offering repair, maintenance, and service. Book today.',
+
   alternates: {
     canonical: 'https://www.mercedesgaragedubai.com',
   },
@@ -56,51 +57,49 @@ export default function Home() {
     <main className="min-vh-100">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c'),
+        }}
       />
       <Preloader />
       <Header />
-      
+
       <Hero />
-      
-  
-{/* PREMIUM SEO PARAGRAPH */}
 
-<section className="mercedes-seo-paragraph">
-  <div className="container">
-    <div className="seo-paragraph-card">
+      {/* PREMIUM SEO PARAGRAPH */}
+      <section className="mercedes-seo-paragraph">
+        <div className="container">
+          <div className="seo-paragraph-card">
+            <div className="seo-paragraph-label">
+              <span className="seo-label-line"></span>
+              <span>GERMAN AUTO EXPERT</span>
+              <span className="seo-label-dot"></span>
+              <span>DUBAI</span>
+            </div>
 
-      <div className="seo-paragraph-label">
-        <span className="seo-label-line"></span>
-        GERMAN AUTO EXPERT
-        <span className="seo-label-dot"></span>
-        DUBAI
-      </div>
+            <h2>Precision Care for Every Mercedes.</h2>
 
-      <h2>Precision Care for Every Mercedes.</h2>
+            <p>
+              Looking for a reliable <strong>Mercedes garage in Dubai</strong>?{' '}
+              Welcome to our premier <strong>Mercedes workshop</strong> in Al
+              Quoz. We specialize in expert <strong>Mercedes repair</strong>,
+              routine <strong>Mercedes service</strong>, and comprehensive{' '}
+              <strong>Mercedes maintenance</strong>. Whether you need a
+              certified <strong>Mercedes specialist</strong> or a professional{' '}
+              <strong>Mercedes mechanic</strong>, our team of expert technicians{' '}
+              is here to help. As a leading{' '}
+              <strong>Mercedes technician</strong> team in Dubai, we use
+              dealer-level diagnostics for all models including AMG, G-Class,
+              S-Class, and C-Class.
+            </p>
 
-      <p>
-        Looking for a reliable <strong>Mercedes garage in Dubai</strong>?
-        Welcome to our premier <strong>Mercedes workshop</strong> in Al Quoz.
-        We specialize in expert <strong>Mercedes repair</strong>, routine
-        <strong> Mercedes service</strong>, and comprehensive
-        <strong> Mercedes maintenance</strong>. Whether you need a certified
-        <strong> Mercedes specialist</strong> or a professional
-        <strong> Mercedes mechanic</strong>, our team of expert technicians
-        is here to help. As a leading <strong>Mercedes technician</strong>
-        team in Dubai, we use dealer-level diagnostics for all models
-        including AMG, G-Class, S-Class, and C-Class.
-      </p>
-
-      <div className="seo-paragraph-footer">
-        <span>PROFESSIONAL MERCEDES CARE</span>
-        <span className="seo-footer-line"></span>
-      </div>
-
-    </div>
-  </div>
-</section>
-
+            <div className="seo-paragraph-footer">
+              <span>PROFESSIONAL MERCEDES CARE</span>
+              <span className="seo-footer-line"></span>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <FeatureBar />
       <AboutCard />
@@ -115,7 +114,9 @@ export default function Home() {
           <h2 className="mb-4">Frequently Asked Questions</h2>
           {faqs.map((f, i) => (
             <details key={i} className="mb-3 p-3 border rounded bg-white">
-              <summary className="fw-bold" style={{ cursor: 'pointer' }}>{f.q}</summary>
+              <summary className="fw-bold" style={{ cursor: 'pointer' }}>
+                {f.q}
+              </summary>
               <p className="mt-2 mb-0">{f.a}</p>
             </details>
           ))}
