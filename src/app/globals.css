@@ -1,7 +1,8 @@
-*{
+* {
   margin: 0;
   padding: 0;
 }
+
 /* ============================================================
    SCROLL ANIMATIONS — Lightweight AOS replacement
    ============================================================ */
@@ -46,9 +47,6 @@
     transition: none !important;
   }
 }
-
-
-
 
 /* ============================================================
    MODELS PAGE — Glassmorphism
@@ -119,7 +117,9 @@
   }
 }
 
-/* FULL WIDTH MERCEDES SEO SECTION */
+/* ============================================================
+   FULL WIDTH MERCEDES SEO SECTION
+   ============================================================ */
 
 .mercedes-seo-paragraph {
   width: 100%;
@@ -139,34 +139,104 @@
   width: 100%;
   max-width: 100%;
   margin: 0 !important;
-  padding: 30px 5% !important;
+  padding: 44px 8% !important;
   border-radius: 0;
   border: none;
   border-left: 4px solid #d6241d;
+  border-top: 1px solid #eef0f4;
+  border-bottom: 1px solid #eef0f4;
   box-shadow: none;
-  background: #fff;
-}
-
-.seo-paragraph-card h2 {
-  margin: 0 0 13px;
-}
-
-.seo-paragraph-card p {
-  margin: 0;
-  line-height: 1.9;
+  background: #ffffff;
   text-align: center;
 }
 
+.seo-paragraph-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #d6241d;
+  margin-bottom: 12px;
+}
+
+.seo-label-line {
+  display: inline-block;
+  width: 28px;
+  height: 2px;
+  background-color: #d6241d;
+}
+
+.seo-label-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #111827;
+}
+
+.seo-paragraph-card h2 {
+  margin: 0 0 16px;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.5px;
+}
+
+.seo-paragraph-card p {
+  max-width: 960px;
+  margin: 0 auto;
+  font-size: 15.5px;
+  line-height: 1.85;
+  color: #4b5563;
+  text-align: center;
+}
+
+.seo-paragraph-card p strong {
+  color: #111827;
+  font-weight: 600;
+}
+
 .seo-paragraph-footer {
-  margin-top: 18px;
+  margin-top: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.seo-footer-line {
+  display: inline-block;
+  width: 36px;
+  height: 2px;
+  background-color: #d6241d;
 }
 
 @media (max-width: 767px) {
   .seo-paragraph-card {
-    padding: 22px 16px !important;
+    padding: 28px 18px !important;
+    text-align: left;
+  }
+
+  .seo-paragraph-label,
+  .seo-paragraph-footer {
+    justify-content: flex-start;
+  }
+
+  .seo-paragraph-card h2 {
+    font-size: 1.5rem;
   }
 
   .seo-paragraph-card p {
     text-align: left;
+    font-size: 14.5px;
   }
 }
