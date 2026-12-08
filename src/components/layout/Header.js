@@ -92,7 +92,7 @@ export default function Header() {
               items: catItems.map(prod => ({
                 title: prod.title,
                 slug: prod.slug || slugify(prod.title),
-                image: prod.imageUrl || prod.imageUrls?.[0] || '/images/car-class.png'
+                image: prod.imageUrl || prod.imageUrls?.[0] || '/images/car-class.avif'
               }))
             });
           });
@@ -254,9 +254,12 @@ export default function Header() {
                                   href={`/body-kits/${subItem.slug}`}
                                   className="d-flex align-items-center gap-3 p-2 rounded-3 text-decoration-none text-dark mega-item-hover"
                                 >
-                                  <img
+                                  <Image
                                     src={subItem.image}
                                     alt={subItem.title}
+                                    width={50}
+                                    height={50}
+                                    sizes="50px"
                                     className="rounded-2 object-fit-cover shadow-sm flex-shrink-0 mega-item-img"
                                   />
                                   <span className="fw-semibold text-secondary mega-item-text">
@@ -283,7 +286,7 @@ export default function Header() {
             {userData ? (
               <Link href={dashboardUrl} className="rounded-circle p-0 overflow-hidden shadow-sm d-none d-lg-flex align-items-center justify-content-center border border-2 border-danger" style={{ width: '36px', height: '36px' }} onMouseDown={addRipple} title="Go to Dashboard">
                 {userData.profilePic
-                  ? <img src={userData.profilePic} alt="Profile" className="w-100 h-100 object-fit-cover" />
+                  ? <img src={userData.profilePic} alt="Profile" width={36} height={36} className="w-100 h-100 object-fit-cover" />
                   : <div className="bg-danger text-white w-100 h-100 d-flex align-items-center justify-content-center fw-bold small">{userData.email?.charAt(0).toUpperCase()}</div>}
               </Link>
             ) : (
@@ -398,9 +401,12 @@ export default function Header() {
                               onClick={closeDrawer}
                               style={{ paddingLeft: '10px' }}
                             >
-                              <img
+                              <Image
                                 src={subItem.image}
                                 alt={subItem.title}
+                                width={28}
+                                height={28}
+                                sizes="28px"
                                 className="rounded-1 object-fit-cover flex-shrink-0 mt-1"
                                 style={{ width: '28px', height: '28px' }}
                               />
@@ -455,7 +461,7 @@ export default function Header() {
           <Link href={dashboardUrl} className={`md-nav-dest md-ripple ${activeTab === 'account' ? 'is-active' : ''}`} onMouseDown={addRipple} onClick={() => setActiveTab('account')}>
             <span className="md-nav-indicator">
               {userData.profilePic
-                ? <img src={userData.profilePic} alt="Profile" className="rounded-circle object-fit-cover border border-danger" style={{ width: '22px', height: '22px' }} />
+                ? <img src={userData.profilePic} alt="Profile" width={22} height={22} className="rounded-circle object-fit-cover border border-danger" style={{ width: '22px', height: '22px' }} />
                 : <Icon path={ICONS.User} size={20} />}
             </span>
             <span className="md-nav-label">Account</span>

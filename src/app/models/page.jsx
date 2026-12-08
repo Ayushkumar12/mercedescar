@@ -98,7 +98,7 @@ export default function CarModelsCatalog() {
       '@type': 'ListItem',
       position: idx + 1,
       name: `Mercedes ${model.modelName}`,
-      url: `${SITE_URL}/contact-us?model=${encodeURIComponent(model.modelName || '')}`,
+      url: 'https://www.mercedesgaragedubai.com/contact-us',
     })),
   };
 

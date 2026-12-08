@@ -52,6 +52,7 @@ const staticRoutes = [
   ['/privacy-policy', 0.3, 'yearly'],
   ['/terms-of-service', 0.3, 'yearly'],
   ['/cookie-policy', 0.3, 'yearly'],
+  ['/llms.txt', 0.5, 'monthly'],
 ];
 
 function getValidId(item) {

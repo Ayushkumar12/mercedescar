@@ -48,11 +48,12 @@ export default function Hero() {
             src={slide.image}
             // ✅ SEO FIX: Alt text added for images
             alt={index === 0 ? "Mercedes-Benz specialist workshop in Al Quoz Dubai" : "Mercedes repair and maintenance services in Dubai"}
-            fill
+            width={1440}
+            height={700}
             priority={index === 0}
             // ✅ Lazy loading added for slide 2
             loading={index !== 0 ? 'lazy' : 'eager'}
-            sizes="(max-width: 768px) 100vw, 100vw"
+            sizes="(max-width: 768px) 100vw, 1440px"
             quality={index === 0 ? 75 : 65}
             className={`hero-bg-image ${
               currentSlide === index ? 'hero-image-active' : ''
