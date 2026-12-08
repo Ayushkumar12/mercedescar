@@ -118,3 +118,118 @@
     transition: none !important;
   }
 }
+
+/* PREMIUM MERCEDES SEO PARAGRAPH */
+
+.mercedes-seo-paragraph {
+  padding: 35px 0;
+  background: linear-gradient(135deg, #f4f6f9, #ffffff, #f4f6f9);
+}
+
+.seo-paragraph-card {
+  max-width: 1120px;
+  margin: auto;
+  padding: 30px 45px;
+  background: #fff;
+  border: 1px solid #e8ebf0;
+  border-left: 4px solid #d6241d;
+  border-radius: 5px 14px 14px 5px;
+  box-shadow: 0 12px 35px rgba(15, 27, 43, .055);
+  transition: .3s ease;
+}
+
+.seo-paragraph-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #d6241d;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.seo-label-line {
+  width: 24px;
+  height: 2px;
+  background: #d6241d;
+}
+
+.seo-label-dot {
+  width: 5px;
+  height: 5px;
+  background: #9ba6b4;
+  border-radius: 50%;
+}
+
+.seo-paragraph-card h2 {
+  color: #14243a;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+  margin: 0 0 13px;
+}
+
+.seo-paragraph-card p {
+  color: #566477;
+  font-size: 15.5px;
+  line-height: 1.9;
+  font-weight: 400;
+  text-align: justify;
+  margin: 0;
+}
+
+.seo-paragraph-card p strong {
+  color: #192e49;
+  font-weight: 750;
+}
+
+.seo-paragraph-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid #edf0f4;
+}
+
+.seo-paragraph-footer span:first-child {
+  color: #8994a3;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.seo-footer-line {
+  width: 45px;
+  height: 3px;
+  background: #d6241d;
+  border-radius: 5px;
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+  .mercedes-seo-paragraph {
+    padding: 22px 0;
+  }
+
+  .seo-paragraph-card {
+    padding: 23px 19px;
+  }
+
+  .seo-paragraph-card h2 {
+    font-size: 21px;
+  }
+
+  .seo-paragraph-card p {
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: left;
+  }
+
+  .seo-paragraph-label {
+    font-size: 9px;
+    letter-spacing: 1.3px;
+  }
+}
