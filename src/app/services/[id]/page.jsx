@@ -34,13 +34,16 @@ export async function generateMetadata({ params }) {
     ? rawDesc.trim().replace(/\s+/g, ' ').slice(0, 152).replace(/\s+\S*$/, '') + '…'
     : `Professional Mercedes-Benz ${service.title || 'repair'} in Al Quoz, Dubai. Certified technicians and genuine parts at ${SITE_NAME}.`;
 
-  const image =
+  const rawOgImage =
     service.imageUrls?.[0] ||
     service.imageUrl ||
-    `${SITE_URL}/images/og-services.png`;
+    `${SITE_URL}/images/services/services.avif`;
+  const image = rawOgImage.startsWith('http')
+    ? rawOgImage
+    : `${SITE_URL}${rawOgImage.startsWith('/') ? '' : '/'}${rawOgImage}`;
 
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: `${SITE_URL}/services/${resolvedParams.id}` },
     openGraph: {
@@ -85,23 +88,13 @@ export default async function Page({ params }) {
     : undefined;
 
   const serviceJsonLd = {
-    '@context': 'https://schema.org',
     '@type': 'Service',
+    '@id': `${SITE_URL}/services/${resolvedParams.id}#service`,
     name: service.title,
+    serviceType: service.title || 'Mercedes-Benz Service & Repair',
     description: service.desc || service.description,
     provider: {
-      '@type': 'AutoRepair',
       '@id': `${SITE_URL}/#business`,
-      name: SITE_NAME,
-      url: SITE_URL,
-      telephone: '+971567888808',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: 'Warehouse #S2, Al Quoz 20C Street Industrial Area 2',
-        addressLocality: 'Dubai',
-        addressRegion: 'Dubai',
-        addressCountry: 'AE',
-      },
     },
     areaServed: [
       { '@type': 'City', name: 'Dubai' },
@@ -118,7 +111,6 @@ export default async function Page({ params }) {
   };
 
   const breadcrumbJsonLd = {
-    '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
@@ -137,12 +129,67 @@ export default async function Page({ params }) {
     ],
   };
 
+  const faqJsonLd = {
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: `Do you use genuine parts for ${service.title || 'this Mercedes service'} in Dubai?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. Every Mercedes repair and maintenance procedure at our Al Quoz Mercedes workshop uses genuine Mercedes-Benz OEM parts backed by a 12-month parts and labor warranty.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Where is your Mercedes garage located in Dubai?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Mercedes Garage Dubai is located at Warehouse #S2, Al Quoz 20C Street, Industrial Area 2, Dubai, open Monday to Saturday from 9:00 AM to 8:00 PM.',
+        },
+      },
+    ],
+  };
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'AutoRepair',
+        '@id': `${SITE_URL}/#business`,
+        name: SITE_NAME,
+        alternateName: 'German Auto Expert',
+        url: SITE_URL,
+        telephone: '+971567888808',
+        email: 'info@mercedesgaragedubai.com',
+        image: `${SITE_URL}/images/logo.avif`,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'Warehouse #S2, Al Quoz 20C Street Industrial Area 2',
+          addressLocality: 'Dubai',
+          addressRegion: 'Dubai',
+          addressCountry: 'AE',
+        },
+        geo: { '@type': 'GeoCoordinates', latitude: 25.1321, longitude: 55.2352 },
+        openingHoursSpecification: {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+          opens: '09:00',
+          closes: '20:00',
+        },
+      },
+      serviceJsonLd,
+      breadcrumbJsonLd,
+      faqJsonLd,
+    ],
+  };
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([serviceJsonLd, breadcrumbJsonLd]).replace(/</g, '\\u003c'),
+          __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
         }}
       />
       <ServiceDetailClient initialService={service} />

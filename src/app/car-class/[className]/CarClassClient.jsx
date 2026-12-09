@@ -1,4 +1,4 @@
-﻿// src/app/car-class/[className]/CarClassClient.jsx
+// src/app/car-class/[className]/CarClassClient.jsx
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -347,7 +347,7 @@ export default function CarClassClient({ initialData, initialList, slug }) {
                   Complete {classNameFormatted} Services We Offer
                 </h2>
                 <p className="text-muted mb-4" style={{ lineHeight: '1.8', fontSize: '0.95rem' }}>
-                  From routine maintenance to complex engine repair, our certified technicians handle every aspect of {classNameFormatted} care with dealership-level precision.
+                  From routine Mercedes maintenance and scheduled Mercedes service to complex Mercedes repair, every procedure at our Al Quoz Mercedes garage and Mercedes workshop is handled by a certified Mercedes specialist, experienced Mercedes mechanic, and factory-trained Mercedes technician for {classNameFormatted} care with dealership-level precision.
                 </p>
                 <div className="row g-3">
                   {SERVICES_LIST.map((srv, idx) => {
@@ -386,8 +386,8 @@ export default function CarClassClient({ initialData, initialList, slug }) {
                 </p>
                 <div className="row g-3">
                   {[
-                    { icon: Award, title: 'Factory-Trained Technicians', desc: 'Our team has 10+ years of specialized Mercedes experience and holds official certifications.' },
-                    { icon: ShieldCheck, title: '100% Genuine Mercedes Parts', desc: 'Every component we fit is OEM-sourced — no third-party substitutes, ever.' },
+                    { icon: Award, title: 'Factory-Trained Mercedes Technicians', desc: 'Our Mercedes specialist team has 15+ years of workshop experience and holds official certifications.' },
+                    { icon: ShieldCheck, title: '100% Genuine Mercedes Parts', desc: 'Every Mercedes mechanic at our Al Quoz garage fits OEM-sourced parts — no third-party substitutes.' },
                     { icon: Cpu, title: 'Advanced Diagnostic Equipment', desc: 'We use official Mercedes Xentry and Star Diagnosis scanners for precise error detection.' },
                     { icon: Gauge, title: 'Transparent Pricing', desc: 'Detailed quotes before any work begins. No hidden fees, no surprise charges.' },
                     { icon: HeartHandshake, title: 'Personal Service Advisor', desc: 'A dedicated advisor keeps you informed at every stage of your service.' },

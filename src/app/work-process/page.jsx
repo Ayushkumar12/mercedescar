@@ -148,8 +148,7 @@ export default function WorkProcess() {
                   Our 4-Step Mercedes Repair Process
                 </h2>
                 <p className="text-secondary">
-                  Transparency, precision and efficiency guide every step of
-                  our Mercedes repair and maintenance process in Dubai.
+                  Transparency, precision, and efficiency guide every Mercedes repair, scheduled Mercedes service, and Mercedes maintenance step at our Al Quoz Mercedes workshop and Mercedes garage—led by a certified Mercedes specialist, experienced Mercedes mechanic, and factory-trained Mercedes technician.
                 </p>
               </div>
             </div>

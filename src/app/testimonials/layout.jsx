@@ -4,7 +4,7 @@ const SITE_URL =
 const SITE_NAME = 'Mercedes Garage Dubai';
 
 export const metadata = {
-  title: 'Mercedes Garage Dubai Reviews | Client Testimonials',
+  title: { absolute: 'Mercedes Garage Dubai Reviews | Client Testimonials' },
   description:
     'Read real reviews from Mercedes-Benz owners in Dubai. Engine diagnostics, AMG servicing, G-Class repair and maintenance at our Al Quoz workshop.',
   alternates: { canonical: `${SITE_URL}/testimonials` },
@@ -16,7 +16,7 @@ export const metadata = {
     siteName: SITE_NAME,
     images: [
       {
-        url: `${SITE_URL}/images/og-testimonials.png`,
+        url: `${SITE_URL}/images/home-page-pic2.avif`,
         width: 1200,
         height: 630,
         alt: 'Mercedes Garage Dubai — Client Testimonials',
@@ -30,7 +30,7 @@ export const metadata = {
     title: 'Mercedes Garage Dubai Reviews | Client Testimonials',
     description:
       'Real reviews from Mercedes-Benz owners in Dubai.',
-    images: [`${SITE_URL}/images/og-testimonials.png`],
+    images: [`${SITE_URL}/images/home-page-pic2.avif`],
   },
   robots: {
     index: true,

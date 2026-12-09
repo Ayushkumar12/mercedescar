@@ -263,9 +263,9 @@ export default function ServiceGrid({ initialServices = [] }) {
               className="text-secondary opacity-50 mb-3 mx-auto"
               aria-hidden="true"
             />
-            <h5 className="fw-bold text-dark mb-2">
+            <h3 className="fw-bold text-dark mb-2 fs-5">
               No Mercedes Services Found for &quot;{selectedFilter}&quot;
-            </h5>
+            </h3>
             <button
               type="button"
               className="btn btn-dark btn-sm rounded-pill px-4 fw-bold mt-2 mx-auto"
@@ -298,9 +298,10 @@ export default function ServiceGrid({ initialServices = [] }) {
                           <Image
                             src={mainImage}
                             alt={`${title || 'Mercedes service'} — Mercedes-Benz service in Dubai`}
-                            fill
-                            className="object-fit-cover"
-                            sizes="(max-width: 768px) 100vw, (max-width: 992px) 50vw, 33vw"
+                            width={416}
+                            height={190}
+                            className="w-100 h-100 object-fit-cover"
+                            sizes="(max-width: 767px) 94vw, (max-width: 991px) 46vw, 416px"
                             priority={index < 3}
                             loading={index < 3 ? 'eager' : 'lazy'}
                           />
@@ -384,12 +385,12 @@ export default function ServiceGrid({ initialServices = [] }) {
           <div className="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
             <div className="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
               <div className="modal-header bg-dark text-white px-4 py-3">
-                <h5
+                <p
                   className="modal-title fw-bold fs-6"
                   id="mercedesModelsModalLabel"
                 >
                   Select Your Mercedes-Benz Model
-                </h5>
+                </p>
                 <button
                   type="button"
                   className="btn-close btn-close-white shadow-none"

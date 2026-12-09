@@ -4,7 +4,7 @@ const SITE_URL =
 const SITE_NAME = 'Mercedes Garage Dubai';
 
 export const metadata = {
-  title: 'Mercedes-Benz Models Service Dubai | Mercedes Garage',
+  title: { absolute: 'Mercedes-Benz Models Service Dubai | Mercedes Garage' },
   description:
     'Browse our Mercedes-Benz model catalog — G-Class, S-Class, C-Class, AMG, GLE, GLC and more. Specialist Mercedes service in Al Quoz, Dubai.',
   alternates: { canonical: `${SITE_URL}/models` },
@@ -16,7 +16,7 @@ export const metadata = {
     siteName: SITE_NAME,
     images: [
       {
-        url: `${SITE_URL}/images/og-models.png`,
+        url: `${SITE_URL}/images/car-class.avif`,
         width: 1200,
         height: 630,
         alt: 'Mercedes-Benz Models — Mercedes Garage Dubai',
@@ -30,7 +30,7 @@ export const metadata = {
     title: 'Mercedes-Benz Models Service Dubai | Mercedes Garage',
     description:
       'Specialist Mercedes service for every model in Al Quoz, Dubai.',
-    images: [`${SITE_URL}/images/og-models.png`],
+    images: [`${SITE_URL}/images/car-class.avif`],
   },
   robots: {
     index: true,

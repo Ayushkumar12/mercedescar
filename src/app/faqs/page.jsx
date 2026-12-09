@@ -12,7 +12,7 @@ const SITE_NAME = 'Mercedes Garage Dubai';
 
 // ✅ SEO Metadata
 export const metadata = {
-  title: 'Mercedes Repair FAQs Dubai | Mercedes Garage Dubai',
+  title: { absolute: 'Mercedes Repair FAQs Dubai | Mercedes Garage Dubai' },
   description:
     'Find answers to common questions about Mercedes engine repair, brake service, transmission issues and maintenance in Al Quoz, Dubai. Expert advice from Mercedes Garage Dubai.',
   alternates: { canonical: `${SITE_URL}/faqs` },
@@ -24,7 +24,7 @@ export const metadata = {
     siteName: SITE_NAME,
     images: [
       {
-        url: `${SITE_URL}/images/og-faqs.png`,
+        url: `${SITE_URL}/images/home-page-pic1.avif`,
         width: 1200,
         height: 630,
         alt: 'Mercedes Garage Dubai FAQs',
@@ -38,7 +38,7 @@ export const metadata = {
     title: 'Mercedes Repair FAQs Dubai | Mercedes Garage Dubai',
     description:
       'Answers to common Mercedes repair questions from our Al Quoz workshop.',
-    images: [`${SITE_URL}/images/og-faqs.png`],
+    images: [`${SITE_URL}/images/home-page-pic1.avif`],
   },
   robots: {
     index: true,
@@ -231,6 +231,9 @@ export default function Faqs() {
                 <h2 className="fw-bold text-dark fs-2">
                   Frequently Asked Questions About Mercedes Repair
                 </h2>
+                <p className="text-secondary small mx-auto mt-2 mb-0" style={{ maxWidth: '680px' }}>
+                  Answers from our Al Quoz Mercedes garage and Mercedes workshop covering scheduled Mercedes service, Mercedes maintenance, and diagnostics by a certified Mercedes specialist, Mercedes mechanic, and Mercedes technician.
+                </p>
               </div>
             </div>
 

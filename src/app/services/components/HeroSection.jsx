@@ -27,6 +27,13 @@ export default function HeroSection() {
             <span className="text-danger">Specialist Services in Dubai</span>
           </h1>
 
+          <p
+            className="text-white-50 mx-auto mt-3 mb-0 small"
+            style={{ maxWidth: '680px', lineHeight: '1.7' }}
+          >
+            Complete Mercedes repair, routine Mercedes service, and dealer-level Mercedes maintenance at our Al Quoz Mercedes workshop and Mercedes garage—performed by a certified Mercedes specialist, experienced Mercedes mechanic, and factory-trained Mercedes technician.
+          </p>
+
           {/* Search bar */}
           <div
             className="row justify-content-center mt-4 animate-fade-up"

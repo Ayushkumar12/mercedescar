@@ -188,9 +188,7 @@ export default function Testimonials() {
                   Real Reviews from Real Mercedes Owners
                 </h2>
                 <p className="text-secondary">
-                  Read how we deliver unmatched precision, quality and care for
-                  every Mercedes-Benz that rolls into our Al Quoz workshop in
-                  Dubai.
+                  Read how our Al Quoz Mercedes garage and Mercedes workshop delivers expert Mercedes repair, scheduled Mercedes service, and thorough Mercedes maintenance from a certified Mercedes specialist, skilled Mercedes mechanic, and factory-trained Mercedes technician.
                 </p>
               </div>
             </div>

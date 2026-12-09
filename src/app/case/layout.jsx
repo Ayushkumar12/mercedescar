@@ -4,7 +4,7 @@ const SITE_URL =
 const SITE_NAME = 'Mercedes Garage Dubai';
 
 export const metadata = {
-  title: 'Mercedes-Benz Case Studies in Dubai | Mercedes Garage',
+  title: { absolute: 'Mercedes-Benz Case Studies in Dubai | Mercedes Garage' },
   description:
     'Explore real Mercedes-Benz repair, body kit and facelift projects from our Al Quoz, Dubai workshop. See engine repair, AMG upgrades and diagnostics in action.',
   alternates: { canonical: `${SITE_URL}/case` },
@@ -16,7 +16,7 @@ export const metadata = {
     siteName: SITE_NAME,
     images: [
       {
-        url: `${SITE_URL}/images/og-cases.png`,
+        url: `${SITE_URL}/images/servicesman.avif`,
         width: 1200,
         height: 630,
         alt: 'Mercedes Garage Dubai Case Studies',
@@ -30,7 +30,7 @@ export const metadata = {
     title: 'Mercedes-Benz Case Studies in Dubai',
     description:
       'Real Mercedes-Benz repair and upgrade projects from our Al Quoz workshop.',
-    images: [`${SITE_URL}/images/og-cases.png`],
+    images: [`${SITE_URL}/images/servicesman.avif`],
   },
   robots: {
     index: true,

@@ -252,11 +252,7 @@ export default function AboutClient({ faqs = [] }) {
                   <span className="text-danger"> Since 2010</span>
                 </h2>
                 <p className="ab-lead">
-                  Mercedes-Benz engineering is becoming ever more complex. We
-                  stay ahead of these challenges by combining advanced
-                  dealer-level diagnostic technology, genuine parts, and highly
-                  skilled certified technicians to meet every Mercedes
-                  owner&apos;s needs in Dubai.
+                  Mercedes-Benz engineering is becoming ever more complex. At our dedicated Mercedes garage and Mercedes workshop in Al Quoz, every Mercedes repair, scheduled Mercedes service, and Mercedes maintenance procedure is handled by a certified Mercedes specialist, skilled Mercedes mechanic, and factory-trained Mercedes technician using dealer-level diagnostics and genuine OEM parts.
                 </p>
 
                 <ul className="list-unstyled d-grid gap-3 mb-4">

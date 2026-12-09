@@ -260,8 +260,7 @@ export default function ContactUs() {
                       Book a Mercedes Appointment
                     </h2>
                     <p className="text-secondary small mb-0">
-                      Fill out the form below and our coordinators will get
-                      back to you promptly.
+                      Book your Mercedes repair, scheduled Mercedes service, or preventive Mercedes maintenance at our Al Quoz Mercedes workshop and Mercedes garage. Our Mercedes specialist, Mercedes mechanic, and Mercedes technician team will confirm your appointment promptly.
                     </p>
                   </div>
 

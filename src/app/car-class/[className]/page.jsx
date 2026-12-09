@@ -65,9 +65,9 @@ export async function generateMetadata({ params }) {
 
   if (isAll) {
     const canonicalUrl = `${SITE_URL}/car-class/all`;
-    const ogImage = `${SITE_URL}/images/car-class.png`;
+    const ogImage = `${SITE_URL}/images/car-class.avif`;
     return {
-      title: 'All Mercedes Car Classes Service Dubai | Mercedes Garage',
+      title: { absolute: 'All Mercedes Car Classes Service Dubai | Mercedes Garage' },
       description:
         'Explore specialized Mercedes-Benz servicing, maintenance and repair for every car class — G-Class, S-Class, C-Class, AMG and more in Al Quoz, Dubai.',
       alternates: { canonical: canonicalUrl },
@@ -114,7 +114,7 @@ export async function generateMetadata({ params }) {
     data.seoDescription ||
     `Professional Mercedes ${formatted} servicing, maintenance and repair in Al Quoz, Dubai. Certified technicians, genuine parts and transparent pricing.`;
   const image = toAbsUrl(
-    data.imageUrl || data.imageUrls?.[0] || '/images/car-class.png'
+    data.imageUrl || data.imageUrls?.[0] || '/images/car-class.avif'
   );
   const canonicalUrl = `${SITE_URL}/car-class/${className}`;
 

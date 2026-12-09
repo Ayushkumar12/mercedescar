@@ -17,7 +17,7 @@ export const metadata = {
     description: 'Specialist Mercedes-Benz workshop in Al Quoz, Dubai. Certified technicians, genuine parts and dealer-level diagnostics.',
     url: `${SITE_URL}/about-us`,
     siteName: SITE_NAME,
-    images: [{ url: `${SITE_URL}/images/og-about.png`, width: 1200, height: 630, alt: 'Mercedes Garage Dubai — Al Quoz Workshop' }],
+    images: [{ url: `${SITE_URL}/images/about/about-car.avif`, width: 1200, height: 630, alt: 'Mercedes Garage Dubai — Al Quoz Workshop' }],
     locale: 'en_AE',
     type: 'website',
   },
@@ -25,7 +25,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'About Mercedes Garage Dubai | Al Quoz Workshop',
     description: 'Specialist Mercedes-Benz workshop in Al Quoz, Dubai.',
-    images: [`${SITE_URL}/images/og-about.png`],
+    images: [`${SITE_URL}/images/about/about-car.avif`],
   },
   robots: { index: true, follow: true },
 };

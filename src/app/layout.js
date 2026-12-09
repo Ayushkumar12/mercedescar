@@ -48,7 +48,7 @@ export const metadata = {
     description: 'Specialist Mercedes repair, servicing, diagnostics and maintenance in Al Quoz, Dubai.',
     url: SITE_URL,
     siteName: 'Mercedes Garage Dubai',
-    images: [{ url: `${SITE_URL}/images/og-banner.png`, width: 1200, height: 630, alt: 'Mercedes Garage Dubai' }],
+    images: [{ url: `${SITE_URL}/images/home-page-pic1.avif`, width: 1200, height: 630, alt: 'Mercedes Garage Dubai' }],
     locale: 'en_AE',
     type: 'website',
   },
@@ -56,7 +56,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Mercedes-Benz Specialist Workshop in Al Quoz',
     description: 'Specialist Mercedes repair, servicing and diagnostics in Al Quoz, Dubai.',
-    images: [`${SITE_URL}/images/og-banner.png`],
+    images: [`${SITE_URL}/images/home-page-pic1.avif`],
   },
   verification: {
     google: '81DlaGd_JjkgQ3rqAKKiqknev76jOg2BovWV-qkUObk',

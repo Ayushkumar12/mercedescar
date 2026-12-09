@@ -214,7 +214,7 @@ export async function generateMetadata({ params }) {
 
   const images = item.imageUrls?.length
     ? item.imageUrls
-    : [item.imageUrl || `${SITE_URL}/images/car-class.png`];
+    : [item.imageUrl || `${SITE_URL}/images/car-class.avif`];
 
   return {
     title: item.seoTitle,
@@ -277,7 +277,7 @@ export default async function BodyKitsDetailPage({ params }) {
     ? item.imageUrls
     : item.imageUrl
     ? [item.imageUrl]
-    : ['/images/car-class.png'];
+    : ['/images/car-class.avif'];
 
   const contentSections = Array.isArray(item.contentSections)
     ? item.contentSections
@@ -287,23 +287,23 @@ export default async function BodyKitsDetailPage({ params }) {
   const features = [
     {
       icon: ShieldCheck,
-      title: 'Certified Mercedes Installation',
-      desc: 'Factory-trained technicians with Mercedes-specific experience.',
+      title: 'Certified Mercedes Specialist Team',
+      desc: 'Every Mercedes technician and Mercedes mechanic in our Al Quoz workshop is factory-trained.',
     },
     {
       icon: Wrench,
-      title: 'OEM & Premium Parts',
-      desc: 'Only genuine or high-grade aftermarket Mercedes components used.',
+      title: 'OEM Parts & Mercedes Maintenance',
+      desc: 'Genuine Mercedes-Benz parts alongside full Mercedes repair and Mercedes service support.',
     },
     {
       icon: Clock,
-      title: 'Fast Turnaround',
-      desc: 'Most Mercedes upgrades completed within 3-5 working days.',
+      title: 'Al Quoz Mercedes Garage Turnaround',
+      desc: 'Most upgrades at our Dubai Mercedes workshop are completed within 3-5 working days.',
     },
     {
       icon: Award,
-      title: 'Warranty Backed',
-      desc: 'All Mercedes installations covered by our workmanship warranty.',
+      title: '12-Month Warranty Backed',
+      desc: 'All Mercedes installations and repairs are covered by our workmanship warranty.',
     },
   ];
 
@@ -531,9 +531,10 @@ export default async function BodyKitsDetailPage({ params }) {
                         <Image
                           src={url}
                           alt={`${item.title} — photo ${idx + 1} of Mercedes at Al Quoz Dubai`}
-                          fill
-                          className={`object-fit-cover ${styles.galleryImg}`}
-                          sizes="(max-width: 576px) 50vw, 33vw"
+                          width={400}
+                          height={260}
+                          className={`object-fit-cover w-100 h-100 ${styles.galleryImg}`}
+                          sizes="(max-width: 576px) 48vw, 260px"
                           quality={70}
                           // ✅ SEO FIX: Explicit Lazy Loading
                           loading={idx < 2 ? 'eager' : 'lazy'}

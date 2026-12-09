@@ -24,7 +24,7 @@ export const metadata = {
     siteName: 'Mercedes Garage Dubai',
     images: [
       {
-        url: `${SITE_URL}/images/og-gallery.png`,
+        url: `${SITE_URL}/images/home-page-pic1.avif`,
         width: 1200,
         height: 630,
         alt: 'Mercedes Garage Dubai Workshop Gallery',
@@ -38,7 +38,7 @@ export const metadata = {
     title: 'Mercedes Workshop Gallery Dubai',
     description:
       'Inside our Mercedes-Benz workshop in Al Quoz, Dubai.',
-    images: [`${SITE_URL}/images/og-gallery.png`],
+    images: [`${SITE_URL}/images/home-page-pic1.avif`],
   },
   robots: {
     index: true,
